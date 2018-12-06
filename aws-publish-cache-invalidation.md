@@ -1,0 +1,81 @@
+
+# Publishing
+
+There are two targets on `yarn` in the `package.json`:
+
+* `publish-api-demo`
+* `publish-app-demo`
+
+# Cache Invalidation (GUI)
+
+This is a release-over-the-top strategy for the demo. To invalidate caches:
+
+1. Open Cloudfront
+2. Distribution > Invalidations
+3. Create Invalidation >  files/list/wildcard > Invalidate
+
+Note: only 1000 invalidation paths (ie searches so *.js is one path) per month are free.
+
+# Cache invalidation (cli)
+
+todo
+```bash
+aws cloudfront create-invalidation --distribution-id E3B418MBKZV7VN --paths /app.*
+```
+
+cdn
+```bash
+aws cloudfront create-invalidation --distribution-id E3BI2VI7CPUCWA --paths /api.*
+```
+
+## References
+
+* [cache invalidation](https://stackoverflow.com/questions/1086240/how-can-i-update-files-on-amazons-cdn-cloudfront)
+* [Invalidating Files](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html)
+* [Invalidation cli](https://docs.aws.amazon.com/cli/latest/reference/cloudfront/create-invalidation.html)
+
+### todo invalidation
+
+```
+$ aws cloudfront create-invalidation --distribution-id E3B418MBKZV7VN --paths /app.*
+{
+    "Invalidation": {
+        "Status": "InProgress",
+        "InvalidationBatch": {
+            "Paths": {
+                "Items": [
+                    "/app.*"
+                ],
+                "Quantity": 1
+            },
+            "CallerReference": "cli-1543548223-26129"
+        },
+        "Id": "I33UAQKPAN1YRQ",
+        "CreateTime": "2018-11-30T03:23:45.141Z"
+    },
+    "Location": "https://cloudfront.amazonaws.com/2018-06-18/distribution/E3B418MBKZV7VN/invalidation/I33UAQKPAN1YRQ"
+}
+```
+
+### CDN invalidation
+
+```
+$ aws cloudfront create-invalidation --distribution-id E3BI2VI7CPUCWA --paths /api.*
+{
+    "Invalidation": {
+        "Status": "InProgress",
+        "InvalidationBatch": {
+            "Paths": {
+                "Items": [
+                    "/api.*"
+                ],
+                "Quantity": 1
+            },
+            "CallerReference": "cli-1543548365-129433"
+        },
+        "Id": "I1I3PWKFTGJJGE",
+        "CreateTime": "2018-11-30T03:26:06.429Z"
+    },
+    "Location": "https://cloudfront.amazonaws.com/2018-06-18/distribution/E3BI2VI7CPUCWA/invalidation/I1I3PWKFTGJJGE"
+}
+```
